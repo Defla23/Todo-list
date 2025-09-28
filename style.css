@@ -1,0 +1,217 @@
+/* Reset and global styles */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: url("./images/pict.jpg");
+    padding: 10px;
+}
+
+/* Main app box */
+.todo-app {
+    width: 100%;
+    max-width: 540px;
+    padding: 40px 30px 70px;
+    background: rgba(148, 34, 182, 0.849);
+    margin: 100px auto 20px;
+    border-radius: 10px;
+}
+
+.todo-app h2 {
+    color: aliceblue;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.todo-app h2 img {
+    width: 40px;
+    height: auto;
+    margin-left: 10px;
+}
+/* === Task Counter Styles === */
+.task-stats {
+    margin-top: 15px;
+    text-align: right;      /* align to the right side of the todo box */
+    font-size: 16px;
+    color: #fff;            /* white text to match your blue .todo-app */
+    font-weight: 500;
+}
+
+.task-stats span {
+    font-weight: 700;       /* make the numbers stand out */
+    color: #ffeb3b;         /* bright yellow numbers */
+}
+
+/* Input row */
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+}
+
+button {
+    border: none;
+    outline: none;
+    padding: 16px 50px;
+    background: #ff5945;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 40px;
+}
+
+/* Task list */
+ul li {
+    list-style: none;
+    font-size: 17px;
+    padding: 12px 8px 12px 60px; /* extra left space for icon */
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+    color: #fff; /* default text color */
+}
+
+/* Font Awesome icons for check circles */
+ul li::before {
+    content: "\f111"; /* fa-regular circle */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 400;  /* 400 = regular */
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #ccc;       /* unchecked icon color */
+}
+
+/* Checked state */
+ul li.checked {
+    color: rgb(12, 53, 238);
+    text-decoration: line-through;
+}
+
+ul li.checked::before {
+    content: "\f058"; /* fa-circle-check */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;  /* 900 = solid */
+    color: #0f0;      
+}
+ul li span{
+    position: absolute;
+    right: 0%;
+    top: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    color: #0ad325;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+}
+ul li span:hover{
+    background: rgb(136, 7, 18);
+}
+.task-count {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* Filter buttons */
+.filters {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.filters .filter-btn {
+  border: none;
+  background: none;
+  padding: 8px 12px;
+  margin: 0 5px;
+  cursor: pointer;
+  color: white;
+  border-bottom: 2px solid transparent;
+}
+
+.filters .filter-btn.active {
+  border-color: var(--btn-bg);
+}
+/* Theme variables */
+:root {
+  --bg-image: url("./images/task.jpeg");
+  --app-bg: rgba(147, 34, 182, 0.6);
+  --text-color: #fff;
+  --btn-bg: #ff5945;
+  --filter-active: #ff5945;
+}
+
+/* Dark theme overrides */
+body.dark {
+  --bg-image: none;
+  --app-bg: #222;              /* dark gray panel */
+  --text-color: #e4e4e4;
+  --btn-bg: #4caf50;           /* green buttons */
+  --filter-active: #4caf50;
+  background: #121212;
+}
+
+body {
+  background:url("./images/pic.jpg");
+  
+}
+
+.todo-app {
+  background: var(--app-bg);
+  color: var(--text-color);
+}
+
+.filters .filter-btn {
+  color:white;
+}
+.filters .filter-btn.active {
+  border-color: white;
+}
+
+button {
+  background: var(--btn-bg);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+.theme-toggle button {
+  background: transparent;
+  border: 1px solid var(--text-color);
+  color: var(--text-color);
+  padding: 5px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.theme-toggle button:hover {
+  background: var(--text-color);
+  color: #000;
+}
